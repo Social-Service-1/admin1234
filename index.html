@@ -25,6 +25,10 @@
             --gradient-accent: linear-gradient(135deg, #e91e63 0%, #ad1457 100%);
             --gradient-success: linear-gradient(135deg, #00c853 0%, #00a152 100%);
             --gradient-info: linear-gradient(135deg, #2196f3 0%, #0d47a1 100%);
+            --gradient-dark: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
+            --gradient-light: linear-gradient(135deg, #f5f7ff 0%, #e3e8ff 100%);
+            --gradient-card: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            --gradient-gold: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
         }
 
         * {
@@ -35,7 +39,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #f5f7ff 0%, #e3e8ff 100%);
+            background: var(--gradient-light);
             color: var(--text-color);
             line-height: 1.7;
             min-height: 100vh;
@@ -136,7 +140,7 @@
         }
 
         .nav-card {
-            background: white;
+            background: var(--gradient-card);
             border-radius: var(--card-radius);
             box-shadow: var(--box-shadow);
             transition: var(--transition);
@@ -226,52 +230,76 @@
             transform: rotate(180deg);
         }
 
-        /* Content Sections */
-        .content-section {
+        /* Modal Sections - تصميم الصفحات العائمة */
+        .modal-section {
             display: none;
-            margin-top: 30px;
-            animation: fadeIn 0.5s ease;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        .modal-section.active {
+            display: flex;
         }
 
-        .content-section.active {
-            display: block;
+        .modal-section-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 100%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s ease;
         }
 
-        .section-header {
-            background: var(--gradient);
-            color: white;
-            padding: 20px 25px;
-            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 20px 25px;
+            background: var(--gradient);
+            color: white;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
         }
 
-        .section-header h2 {
-            font-size: 1.6rem;
+        .modal-section-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
         }
 
-        .section-count {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 6px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
+        .modal-section-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
         }
 
-        .section-content {
-            background: white;
-            padding: 30px;
-            border-radius: 0 0 var(--border-radius) var(--border-radius);
-            box-shadow: var(--box-shadow);
+        .modal-section-body {
+            padding: 25px;
+            max-height: calc(90vh - 80px);
+            overflow-y: auto;
         }
 
         /* Empty State */
@@ -653,6 +681,88 @@
             gap: 10px;
         }
 
+        /* Announcement Image Styles - تصميم إعلانات الصور */
+        .announcement-image-item {
+            background: white;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .announcement-image-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .announcement-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .announcement-image-item:hover .announcement-image {
+            transform: scale(1.05);
+        }
+
+        .announcement-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .announcement-image-item:hover .announcement-image-overlay {
+            opacity: 1;
+        }
+
+        .announcement-image-link {
+            background: var(--gradient-gold);
+            color: white;
+            padding: 12px 25px;
+            border-radius: var(--card-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            transform: translateY(20px);
+        }
+
+        .announcement-image-item:hover .announcement-image-link {
+            transform: translateY(0);
+        }
+
+        .announcement-image-link:hover {
+            background: var(--gradient-accent);
+            transform: translateY(-3px);
+        }
+
+        .announcement-image-info {
+            padding: 20px;
+        }
+
+        .announcement-image-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .announcement-image-description {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
         /* Admin Panel - تحسين لوحة التحكم */
         .admin-panel {
             position: fixed;
@@ -939,11 +1049,6 @@
             animation: modalFadeIn 0.3s ease;
         }
 
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
         .modal-header {
             display: flex;
             justify-content: space-between;
@@ -981,6 +1086,24 @@
             width: 100%;
             max-height: 70vh;
             object-fit: contain;
+            border-radius: var(--card-radius);
+        }
+
+        /* YouTube Video Player */
+        .youtube-player {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin-bottom: 20px;
+        }
+
+        .youtube-player iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             border-radius: var(--card-radius);
         }
 
@@ -1068,6 +1191,10 @@
                 grid-template-columns: 1fr;
             }
             
+            .announcements-image-container {
+                grid-template-columns: 1fr;
+            }
+            
             .admin-panel {
                 width: 100%;
                 left: -100%;
@@ -1101,25 +1228,47 @@
         .hidden {
             display: none;
         }
+
+        .optional-field {
+            opacity: 0.8;
+        }
+
+        .optional-field::after {
+            content: " (اختياري)";
+            font-size: 0.8em;
+            font-weight: normal;
+        }
+
+        .announcements-image-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .required-field::after {
+            content: " *";
+            color: var(--accent-color);
+        }
     </style>
 </head>
 <body>
     <!-- Header Section -->
-    
+    <header>
         <div class="container">
             <div class="header-content">
                 <div class="logo">
                     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi201Tw7yUFj8r74gTtygCWXD7685LR2C8yrx3osHYPBRH_28p85yq7GS3VZUMkVVoyv7mT9NuMZDIlDAQo7XFJRjRLMl4thzdO_Gdkpkz7kS_z2kEjpURj2-QrISs6sKBpdlRCcMiuBPriE0ndYz9dw-umnYe1v7MmzJTkyoJZRxEfYkHUYd4z-KBNqWJo/s1600/21634.jpg" alt="شعار الكلية">
                     <div class="logo-text">
-                        
+                      
                     </div>
                 </div>
                 <div class="college-name">
-                    <h1>كلية الخدمة الاجتماعية</h1>
+                    <h2>كلية الخدمة الاجتماعية</h2>
                 </div>
             </div>
         </div>
-    
+    </header>
 
     <!-- Navigation Cards -->
     <div class="container">
@@ -1200,15 +1349,16 @@
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Content Sections -->
-        <!-- Gallery Section -->
-        <div class="content-section" id="gallery-section">
-            <div class="section-header">
+    <!-- Modal Sections - الصفحات العائمة -->
+    <div class="modal-section" id="gallery-modal">
+        <div class="modal-section-content">
+            <div class="modal-section-header">
                 <h2><i class="fas fa-images"></i> معرض الصور</h2>
-                <span class="section-count" id="gallery-count">0 صور</span>
+                <button class="modal-section-close" data-target="gallery-modal">&times;</button>
             </div>
-            <div class="section-content">
+            <div class="modal-section-body">
                 <div class="gallery" id="gallery-container">
                     <div class="empty-state">
                         <i class="fas fa-images"></i>
@@ -1218,14 +1368,15 @@
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Videos Section -->
-        <div class="content-section" id="videos-section">
-            <div class="section-header">
+    <div class="modal-section" id="videos-modal">
+        <div class="modal-section-content">
+            <div class="modal-section-header">
                 <h2><i class="fas fa-video"></i> الفيديوهات</h2>
-                <span class="section-count" id="videos-count">0 فيديوهات</span>
+                <button class="modal-section-close" data-target="videos-modal">&times;</button>
             </div>
-            <div class="section-content">
+            <div class="modal-section-body">
                 <div class="videos-container" id="videos-container">
                     <div class="empty-state">
                         <i class="fas fa-video"></i>
@@ -1235,14 +1386,15 @@
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Polls Section -->
-        <div class="content-section" id="polls-section">
-            <div class="section-header">
+    <div class="modal-section" id="polls-modal">
+        <div class="modal-section-content">
+            <div class="modal-section-header">
                 <h2><i class="fas fa-poll"></i> الاستفتاءات</h2>
-                <span class="section-count" id="polls-count">0 استفتاءات</span>
+                <button class="modal-section-close" data-target="polls-modal">&times;</button>
             </div>
-            <div class="section-content">
+            <div class="modal-section-body">
                 <div id="polls-container">
                     <div class="empty-state">
                         <i class="fas fa-poll"></i>
@@ -1252,14 +1404,15 @@
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Schedule Section -->
-        <div class="content-section" id="schedule-section">
-            <div class="section-header">
+    <div class="modal-section" id="schedule-modal">
+        <div class="modal-section-content">
+            <div class="modal-section-header">
                 <h2><i class="fas fa-calendar-alt"></i> جداول الكلية</h2>
-                <span class="section-count" id="schedules-count">0 جداول</span>
+                <button class="modal-section-close" data-target="schedule-modal">&times;</button>
             </div>
-            <div class="section-content">
+            <div class="modal-section-body">
                 <div class="schedules-container" id="schedules-container">
                     <div class="empty-state">
                         <i class="fas fa-calendar-alt"></i>
@@ -1269,19 +1422,29 @@
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- Announcements Section - قسم الإعلانات الجديد -->
-        <div class="content-section" id="announcements-section">
-            <div class="section-header">
+    <div class="modal-section" id="announcements-modal">
+        <div class="modal-section-content">
+            <div class="modal-section-header">
                 <h2><i class="fas fa-bullhorn"></i> الإعلانات</h2>
-                <span class="section-count" id="announcements-count">0 إعلان</span>
+                <button class="modal-section-close" data-target="announcements-modal">&times;</button>
             </div>
-            <div class="section-content">
+            <div class="modal-section-body">
                 <div class="announcements-container" id="announcements-container">
                     <div class="empty-state">
                         <i class="fas fa-bullhorn"></i>
                         <h3>لا توجد إعلانات حالياً</h3>
                         <p>لم يتم إضافة أي إعلانات بعد. يمكنك إضافة الإعلانات من خلال لوحة التحكم.</p>
+                    </div>
+                </div>
+                
+                <h3 class="mt-20"><i class="fas fa-image"></i> إعلانات الصور</h3>
+                <div class="announcements-image-container" id="announcements-image-container">
+                    <div class="empty-state">
+                        <i class="fas fa-image"></i>
+                        <h3>لا توجد إعلانات صور حالياً</h3>
+                        <p>لم يتم إضافة أي إعلانات صور بعد. يمكنك إضافة إعلانات الصور من خلال لوحة التحكم.</p>
                     </div>
                 </div>
             </div>
@@ -1314,6 +1477,20 @@
         </div>
     </div>
 
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="videoModalTitle">فيديو</h3>
+                <button class="modal-close" id="closeVideoModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="youtube-player" id="youtubePlayer"></div>
+                <div id="videoModalInfo"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- Admin Panel -->
     <div class="admin-toggle" id="adminToggle">
         <i class="fas fa-cog"></i> لوحة التحكم
@@ -1330,11 +1507,11 @@
             <div class="admin-section">
                 <h3><i class="fas fa-images"></i> إدارة الصور</h3>
                 <div class="form-group">
-                    <label for="imageUrl">رابط الصورة</label>
+                    <label for="imageUrl" class="required-field">رابط الصورة</label>
                     <input type="text" id="imageUrl" class="form-control" placeholder="أدخل رابط الصورة الكامل">
                 </div>
                 <div class="form-group">
-                    <label for="imageTitle">عنوان الصورة</label>
+                    <label for="imageTitle" class="optional-field">عنوان الصورة</label>
                     <input type="text" id="imageTitle" class="form-control" placeholder="أدخل عنوان الصورة">
                 </div>
                 <button class="btn btn-primary btn-block" id="addImage">
@@ -1352,15 +1529,15 @@
             <div class="admin-section">
                 <h3><i class="fas fa-video"></i> إدارة الفيديوهات</h3>
                 <div class="form-group">
-                    <label for="videoUrl">رابط فيديو يوتيوب</label>
+                    <label for="videoUrl" class="required-field">رابط فيديو يوتيوب</label>
                     <input type="text" id="videoUrl" class="form-control" placeholder="أدخل رابط فيديو يوتيوب">
                 </div>
                 <div class="form-group">
-                    <label for="videoTitle">عنوان الفيديو</label>
+                    <label for="videoTitle" class="optional-field">عنوان الفيديو</label>
                     <input type="text" id="videoTitle" class="form-control" placeholder="أدخل عنوان الفيديو">
                 </div>
                 <div class="form-group">
-                    <label for="videoDescription">وصف الفيديو</label>
+                    <label for="videoDescription" class="optional-field">وصف الفيديو</label>
                     <textarea id="videoDescription" class="form-control" placeholder="أدخل وصف الفيديو" rows="3"></textarea>
                 </div>
                 <button class="btn btn-primary btn-block" id="addVideo">
@@ -1378,11 +1555,11 @@
             <div class="admin-section">
                 <h3><i class="fas fa-poll"></i> إدارة الاستفتاءات</h3>
                 <div class="form-group">
-                    <label for="pollQuestion">سؤال الاستفتاء</label>
+                    <label for="pollQuestion" class="required-field">سؤال الاستفتاء</label>
                     <input type="text" id="pollQuestion" class="form-control" placeholder="أدخل سؤال الاستفتاء">
                 </div>
                 <div class="form-group">
-                    <label>خيارات الاستفتاء</label>
+                    <label class="required-field">خيارات الاستفتاء</label>
                     <div class="poll-options-container" id="pollOptionsContainer">
                         <div class="poll-option-input">
                             <input type="text" class="form-control poll-option-field" placeholder="أدخل خيار الاستفتاء">
@@ -1410,19 +1587,19 @@
             <div class="admin-section">
                 <h3><i class="fas fa-calendar-alt"></i> إدارة الجداول</h3>
                 <div class="form-group">
-                    <label for="scheduleTitle">عنوان الجدول</label>
+                    <label for="scheduleTitle" class="optional-field">عنوان الجدول</label>
                     <input type="text" id="scheduleTitle" class="form-control" placeholder="أدخل عنوان الجدول">
                 </div>
                 <div class="form-group">
-                    <label for="scheduleDescription">وصف الجدول</label>
+                    <label for="scheduleDescription" class="optional-field">وصف الجدول</label>
                     <textarea id="scheduleDescription" class="form-control" placeholder="أدخل وصف الجدول" rows="2"></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="scheduleImage">رابط صورة الجدول</label>
+                    <label for="scheduleImage" class="required-field">رابط صورة الجدول</label>
                     <input type="text" id="scheduleImage" class="form-control" placeholder="أدخل رابط صورة الجدول">
                 </div>
                 <div class="form-group">
-                    <label for="scheduleSemester">الفصل الدراسي</label>
+                    <label for="scheduleSemester" class="optional-field">الفصل الدراسي</label>
                     <input type="text" id="scheduleSemester" class="form-control" placeholder="مثال: الفصل الدراسي الأول 2023">
                 </div>
                 <button class="btn btn-primary btn-block" id="addSchedule">
@@ -1437,29 +1614,64 @@
                 </div>
             </div>
             
-            <!-- إدارة الإعلانات الجديدة -->
+            <!-- إدارة الإعلانات النصية -->
             <div class="admin-section">
-                <h3><i class="fas fa-bullhorn"></i> إدارة الإعلانات</h3>
+                <h3><i class="fas fa-bullhorn"></i> إدارة الإعلانات النصية</h3>
                 <div class="form-group">
-                    <label for="announcementTitle">عنوان الإعلان</label>
+                    <label for="announcementTitle" class="optional-field">عنوان الإعلان</label>
                     <input type="text" id="announcementTitle" class="form-control" placeholder="أدخل عنوان الإعلان">
                 </div>
                 <div class="form-group">
-                    <label for="announcementContent">محتوى الإعلان</label>
+                    <label for="announcementContent" class="optional-field">محتوى الإعلان</label>
                     <textarea id="announcementContent" class="form-control" placeholder="أدخل محتوى الإعلان" rows="4"></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="announcementDate">تاريخ الإعلان</label>
+                    <label for="announcementDate" class="optional-field">تاريخ الإعلان</label>
                     <input type="date" id="announcementDate" class="form-control">
                 </div>
                 <button class="btn btn-info btn-block" id="addAnnouncement">
-                    <i class="fas fa-plus"></i> إضافة إعلان
+                    <i class="fas fa-plus"></i> إضافة إعلان نصي
                 </button>
                 
                 <div class="items-list" id="announcementsList">
                     <div class="text-center" style="padding: 20px; color: #666;">
                         <i class="fas fa-bullhorn" style="font-size: 2rem; margin-bottom: 10px;"></i>
                         <p>لا توجد إعلانات مضافة</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- إدارة إعلانات الصور -->
+            <div class="admin-section">
+                <h3><i class="fas fa-image"></i> إدارة إعلانات الصور</h3>
+                <div class="form-group">
+                    <label for="announcementImageUrl" class="required-field">رابط صورة الإعلان</label>
+                    <input type="text" id="announcementImageUrl" class="form-control" placeholder="أدخل رابط صورة الإعلان">
+                </div>
+                <div class="form-group">
+                    <label for="announcementImageTitle" class="optional-field">عنوان الإعلان</label>
+                    <input type="text" id="announcementImageTitle" class="form-control" placeholder="أدخل عنوان الإعلان">
+                </div>
+                <div class="form-group">
+                    <label for="announcementImageDescription" class="optional-field">وصف الإعلان</label>
+                    <textarea id="announcementImageDescription" class="form-control" placeholder="أدخل وصف الإعلان" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="announcementImageLink" class="optional-field">رابط الإعلان</label>
+                    <input type="text" id="announcementImageLink" class="form-control" placeholder="أدخل رابط الإعلان (اختياري)">
+                </div>
+                <div class="form-group">
+                    <label for="announcementImageDate" class="optional-field">تاريخ الإعلان</label>
+                    <input type="date" id="announcementImageDate" class="form-control">
+                </div>
+                <button class="btn btn-success btn-block" id="addAnnouncementImage">
+                    <i class="fas fa-plus"></i> إضافة إعلان صورة
+                </button>
+                
+                <div class="items-list" id="announcementsImageList">
+                    <div class="text-center" style="padding: 20px; color: #666;">
+                        <i class="fas fa-image" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>لا توجد إعلانات صور مضافة</p>
                     </div>
                 </div>
             </div>
@@ -1495,12 +1707,13 @@
 
         // DOM Elements
         const navCards = document.querySelectorAll('.nav-card');
-        const contentSections = document.querySelectorAll('.content-section');
+        const modalSections = document.querySelectorAll('.modal-section');
         const galleryContainer = document.getElementById('gallery-container');
         const videosContainer = document.getElementById('videos-container');
         const pollsContainer = document.getElementById('polls-container');
         const schedulesContainer = document.getElementById('schedules-container');
         const announcementsContainer = document.getElementById('announcements-container');
+        const announcementsImageContainer = document.getElementById('announcements-image-container');
         const imageModal = document.getElementById('imageModal');
         const modalImage = document.getElementById('modalImage');
         const modalTitle = document.getElementById('modalTitle');
@@ -1509,18 +1722,16 @@
         const scheduleModalImage = document.getElementById('scheduleModalImage');
         const scheduleModalTitle = document.getElementById('scheduleModalTitle');
         const closeScheduleModal = document.getElementById('closeScheduleModal');
+        const videoModal = document.getElementById('videoModal');
+        const youtubePlayer = document.getElementById('youtubePlayer');
+        const videoModalTitle = document.getElementById('videoModalTitle');
+        const videoModalInfo = document.getElementById('videoModalInfo');
+        const closeVideoModal = document.getElementById('closeVideoModal');
         const adminToggle = document.getElementById('adminToggle');
         const adminPanel = document.getElementById('adminPanel');
         const adminClose = document.getElementById('adminClose');
         const toast = document.getElementById('toast');
         const toastMessage = document.getElementById('toastMessage');
-        
-        // Count Elements
-        const galleryCount = document.getElementById('gallery-count');
-        const videosCount = document.getElementById('videos-count');
-        const pollsCount = document.getElementById('polls-count');
-        const schedulesCount = document.getElementById('schedules-count');
-        const announcementsCount = document.getElementById('announcements-count');
         
         // Admin Form Elements
         const addImageBtn = document.getElementById('addImage');
@@ -1542,6 +1753,12 @@
         const announcementTitleInput = document.getElementById('announcementTitle');
         const announcementContentInput = document.getElementById('announcementContent');
         const announcementDateInput = document.getElementById('announcementDate');
+        const addAnnouncementImageBtn = document.getElementById('addAnnouncementImage');
+        const announcementImageUrlInput = document.getElementById('announcementImageUrl');
+        const announcementImageTitleInput = document.getElementById('announcementImageTitle');
+        const announcementImageDescriptionInput = document.getElementById('announcementImageDescription');
+        const announcementImageLinkInput = document.getElementById('announcementImageLink');
+        const announcementImageDateInput = document.getElementById('announcementImageDate');
         
         // Admin Lists
         const imagesList = document.getElementById('imagesList');
@@ -1549,25 +1766,38 @@
         const pollsList = document.getElementById('pollsList');
         const schedulesList = document.getElementById('schedulesList');
         const announcementsList = document.getElementById('announcementsList');
+        const announcementsImageList = document.getElementById('announcementsImageList');
 
-        // Navigation functionality
+        // Navigation functionality - فتح الصفحات العائمة
         navCards.forEach(card => {
             card.addEventListener('click', () => {
                 const target = card.getAttribute('data-target');
                 
-                // Remove active class from all cards and sections
+                // Remove active class from all cards
                 navCards.forEach(c => c.classList.remove('active'));
-                contentSections.forEach(s => s.classList.remove('active'));
                 
-                // Add active class to clicked card and corresponding section
+                // Add active class to clicked card
                 card.classList.add('active');
-                document.getElementById(`${target}-section`).classList.add('active');
                 
-                // Scroll to section
-                document.getElementById(`${target}-section`).scrollIntoView({ 
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+                // Show corresponding modal section
+                document.getElementById(`${target}-modal`).classList.add('active');
+            });
+        });
+
+        // Close modal sections
+        document.querySelectorAll('.modal-section-close').forEach(button => {
+            button.addEventListener('click', () => {
+                const target = button.getAttribute('data-target');
+                document.getElementById(target).classList.remove('active');
+            });
+        });
+
+        // Close modal sections when clicking outside
+        modalSections.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
             });
         });
 
@@ -1622,7 +1852,6 @@
             
             if (data) {
                 const imageKeys = Object.keys(data);
-                galleryCount.textContent = `${imageKeys.length} صور`;
                 
                 imageKeys.forEach(key => {
                     const image = data[key];
@@ -1678,7 +1907,6 @@
                         <p>لا توجد صور مضافة</p>
                     </div>
                 `;
-                galleryCount.textContent = '0 صور';
             }
         });
 
@@ -1691,7 +1919,6 @@
             
             if (data) {
                 const videoKeys = Object.keys(data);
-                videosCount.textContent = `${videoKeys.length} فيديوهات`;
                 
                 videoKeys.forEach(key => {
                     const video = data[key];
@@ -1713,7 +1940,14 @@
                         </div>
                     `;
                     videoItem.addEventListener('click', () => {
-                        window.open(video.url, '_blank');
+                        // Show video in modal
+                        youtubePlayer.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                        videoModalTitle.textContent = video.title;
+                        videoModalInfo.innerHTML = `
+                            <h3>${video.title}</h3>
+                            <p>${video.description || ''}</p>
+                        `;
+                        videoModal.classList.add('active');
                     });
                     videosContainer.appendChild(videoItem);
                     
@@ -1752,7 +1986,6 @@
                         <p>لا توجد فيديوهات مضافة</p>
                     </div>
                 `;
-                videosCount.textContent = '0 فيديوهات';
             }
         });
 
@@ -1765,7 +1998,6 @@
             
             if (data) {
                 const pollKeys = Object.keys(data);
-                pollsCount.textContent = `${pollKeys.length} استفتاءات`;
                 
                 pollKeys.forEach(key => {
                     const poll = data[key];
@@ -1856,7 +2088,6 @@
                         <p>لا توجد استفتاءات مضافة</p>
                     </div>
                 `;
-                pollsCount.textContent = '0 استفتاءات';
             }
         });
 
@@ -1869,7 +2100,6 @@
             
             if (data) {
                 const scheduleKeys = Object.keys(data);
-                schedulesCount.textContent = `${scheduleKeys.length} جداول`;
                 
                 scheduleKeys.forEach(key => {
                     const schedule = data[key];
@@ -1930,11 +2160,10 @@
                         <p>لا توجد جداول مضافة</p>
                     </div>
                 `;
-                schedulesCount.textContent = '0 جداول';
             }
         });
 
-        // Load Announcements from Firebase - تحميل الإعلانات
+        // Load Announcements from Firebase - تحميل الإعلانات النصية
         const announcementsRef = ref(database, 'announcements');
         onValue(announcementsRef, (snapshot) => {
             const data = snapshot.val();
@@ -1943,7 +2172,6 @@
             
             if (data) {
                 const announcementKeys = Object.keys(data);
-                announcementsCount.textContent = `${announcementKeys.length} إعلان`;
                 
                 announcementKeys.forEach(key => {
                     const announcement = data[key];
@@ -1996,7 +2224,95 @@
                         <p>لا توجد إعلانات مضافة</p>
                     </div>
                 `;
-                announcementsCount.textContent = '0 إعلان';
+            }
+        });
+
+        // Load Announcement Images from Firebase - تحميل إعلانات الصور
+        const announcementsImageRef = ref(database, 'announcementsImage');
+        onValue(announcementsImageRef, (snapshot) => {
+            const data = snapshot.val();
+            announcementsImageContainer.innerHTML = '';
+            announcementsImageList.innerHTML = '';
+            
+            if (data) {
+                const announcementImageKeys = Object.keys(data);
+                
+                announcementImageKeys.forEach(key => {
+                    const announcementImage = data[key];
+                    const announcementImageDate = announcementImage.date ? new Date(announcementImage.date).toLocaleDateString('ar-SA') : new Date(announcementImage.timestamp).toLocaleDateString('ar-SA');
+                    
+                    // Add to announcements image section
+                    const announcementImageItem = document.createElement('div');
+                    announcementImageItem.className = 'announcement-image-item';
+                    
+                    let imageContent = `
+                        <img src="${announcementImage.imageUrl}" alt="${announcementImage.title}" class="announcement-image">
+                        <div class="announcement-image-overlay">
+                    `;
+                    
+                    if (announcementImage.link) {
+                        imageContent += `
+                            <a href="${announcementImage.link}" target="_blank" class="announcement-image-link">
+                                <i class="fas fa-external-link-alt"></i> زيارة الرابط
+                            </a>
+                        `;
+                    } else {
+                        imageContent += `
+                            <span class="announcement-image-link">
+                                <i class="fas fa-image"></i> إعلان
+                            </span>
+                        `;
+                    }
+                    
+                    imageContent += `
+                        </div>
+                        <div class="announcement-image-info">
+                            <div class="announcement-image-title">${announcementImage.title}</div>
+                            <div class="announcement-image-description">${announcementImage.description || ''}</div>
+                            <div class="schedule-meta">
+                                <span><i class="far fa-calendar"></i> ${announcementImageDate}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    announcementImageItem.innerHTML = imageContent;
+                    announcementsImageContainer.appendChild(announcementImageItem);
+                    
+                    // Add to admin list
+                    const announcementImageRow = document.createElement('div');
+                    announcementImageRow.className = 'item-row';
+                    announcementImageRow.innerHTML = `
+                        <div>${announcementImage.title}</div>
+                        <div class="item-actions">
+                            <button class="btn btn-danger btn-sm delete-announcement-image" data-key="${key}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    announcementsImageList.appendChild(announcementImageRow);
+                });
+                
+                // Add event listeners to delete buttons
+                document.querySelectorAll('.delete-announcement-image').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const key = e.currentTarget.getAttribute('data-key');
+                        deleteAnnouncementImage(key);
+                    });
+                });
+            } else {
+                announcementsImageContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-image"></i>
+                        <h3>لا توجد إعلانات صور حالياً</h3>
+                        <p>لم يتم إضافة أي إعلانات صور بعد. يمكنك إضافة إعلانات الصور من خلال لوحة التحكم.</p>
+                    </div>
+                `;
+                announcementsImageList.innerHTML = `
+                    <div class="text-center" style="padding: 20px; color: #666;">
+                        <i class="fas fa-image" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>لا توجد إعلانات صور مضافة</p>
+                    </div>
+                `;
             }
         });
 
@@ -2017,6 +2333,12 @@
             scheduleModal.classList.remove('active');
         });
 
+        closeVideoModal.addEventListener('click', () => {
+            videoModal.classList.remove('active');
+            // Clear YouTube player
+            youtubePlayer.innerHTML = '';
+        });
+
         imageModal.addEventListener('click', (e) => {
             if (e.target === imageModal) {
                 imageModal.classList.remove('active');
@@ -2029,16 +2351,24 @@
             }
         });
 
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                videoModal.classList.remove('active');
+                // Clear YouTube player
+                youtubePlayer.innerHTML = '';
+            }
+        });
+
         // Add Image
         addImageBtn.addEventListener('click', () => {
             const url = imageUrlInput.value.trim();
             const title = imageTitleInput.value.trim();
             
-            if (url && title) {
+            if (url) {
                 const newImageRef = push(galleryRef);
                 set(newImageRef, {
                     url: url,
-                    title: title,
+                    title: title || 'صورة بدون عنوان',
                     timestamp: Date.now()
                 }).then(() => {
                     imageUrlInput.value = '';
@@ -2048,7 +2378,7 @@
                     showToast('حدث خطأ أثناء إضافة الصورة: ' + error.message, true);
                 });
             } else {
-                showToast('يرجى ملء جميع الحقول', true);
+                showToast('يرجى إدخال رابط الصورة', true);
             }
         });
 
@@ -2070,7 +2400,7 @@
             const title = videoTitleInput.value.trim();
             const description = videoDescriptionInput.value.trim();
             
-            if (url && title) {
+            if (url) {
                 if (!isValidYouTubeUrl(url)) {
                     showToast('يرجى إدخال رابط يوتيوب صحيح', true);
                     return;
@@ -2079,7 +2409,7 @@
                 const newVideoRef = push(videosRef);
                 set(newVideoRef, {
                     url: url,
-                    title: title,
+                    title: title || 'فيديو بدون عنوان',
                     description: description,
                     timestamp: Date.now()
                 }).then(() => {
@@ -2091,7 +2421,7 @@
                     showToast('حدث خطأ أثناء إضافة الفيديو: ' + error.message, true);
                 });
             } else {
-                showToast('يرجى ملء الحقول المطلوبة', true);
+                showToast('يرجى إدخال رابط الفيديو', true);
             }
         });
 
@@ -2168,13 +2498,13 @@
             const imageUrl = scheduleImageInput.value.trim();
             const semester = scheduleSemesterInput.value.trim();
             
-            if (title && imageUrl && semester) {
+            if (imageUrl) {
                 const newScheduleRef = push(schedulesRef);
                 set(newScheduleRef, {
-                    title: title,
+                    title: title || 'جدول بدون عنوان',
                     description: description,
                     imageUrl: imageUrl,
-                    semester: semester,
+                    semester: semester || 'غير محدد',
                     timestamp: Date.now()
                 }).then(() => {
                     scheduleTitleInput.value = '';
@@ -2186,7 +2516,7 @@
                     showToast('حدث خطأ أثناء إضافة الجدول: ' + error.message, true);
                 });
             } else {
-                showToast('يرجى ملء الحقول المطلوبة (العنوان، رابط الصورة، الفصل الدراسي)', true);
+                showToast('يرجى إدخال رابط صورة الجدول', true);
             }
         });
 
@@ -2202,40 +2532,84 @@
             }
         }
 
-        // Add Announcement - إضافة الإعلانات
+        // Add Announcement - إضافة الإعلانات النصية
         addAnnouncementBtn.addEventListener('click', () => {
             const title = announcementTitleInput.value.trim();
             const content = announcementContentInput.value.trim();
             const date = announcementDateInput.value;
             
-            if (title && content) {
+            if (title || content) {
                 const newAnnouncementRef = push(announcementsRef);
                 set(newAnnouncementRef, {
-                    title: title,
-                    content: content,
+                    title: title || 'إعلان بدون عنوان',
+                    content: content || 'لا يوجد محتوى',
                     date: date || new Date().toISOString().split('T')[0],
                     timestamp: Date.now()
                 }).then(() => {
                     announcementTitleInput.value = '';
                     announcementContentInput.value = '';
                     announcementDateInput.value = '';
-                    showToast('تم إضافة الإعلان بنجاح');
+                    showToast('تم إضافة الإعلان النصي بنجاح');
                 }).catch((error) => {
-                    showToast('حدث خطأ أثناء إضافة الإعلان: ' + error.message, true);
+                    showToast('حدث خطأ أثناء إضافة الإعلان النصي: ' + error.message, true);
                 });
             } else {
-                showToast('يرجى ملء الحقول المطلوبة (العنوان والمحتوى)', true);
+                showToast('يرجى إدخال عنوان أو محتوى للإعلان', true);
             }
         });
 
         // Delete Announcement
         function deleteAnnouncement(key) {
-            if (confirm('هل أنت متأكد من حذف هذا الإعلان؟')) {
+            if (confirm('هل أنت متأكد من حذف هذا الإعلان النصي؟')) {
                 const announcementRef = ref(database, `announcements/${key}`);
                 remove(announcementRef).then(() => {
-                    showToast('تم حذف الإعلان بنجاح');
+                    showToast('تم حذف الإعلان النصي بنجاح');
                 }).catch((error) => {
-                    showToast('حدث خطأ أثناء حذف الإعلان: ' + error.message, true);
+                    showToast('حدث خطأ أثناء حذف الإعلان النصي: ' + error.message, true);
+                });
+            }
+        }
+
+        // Add Announcement Image - إضافة إعلانات الصور
+        addAnnouncementImageBtn.addEventListener('click', () => {
+            const imageUrl = announcementImageUrlInput.value.trim();
+            const title = announcementImageTitleInput.value.trim();
+            const description = announcementImageDescriptionInput.value.trim();
+            const link = announcementImageLinkInput.value.trim();
+            const date = announcementImageDateInput.value;
+            
+            if (imageUrl) {
+                const newAnnouncementImageRef = push(announcementsImageRef);
+                set(newAnnouncementImageRef, {
+                    imageUrl: imageUrl,
+                    title: title || 'إعلان بدون عنوان',
+                    description: description,
+                    link: link,
+                    date: date || new Date().toISOString().split('T')[0],
+                    timestamp: Date.now()
+                }).then(() => {
+                    announcementImageUrlInput.value = '';
+                    announcementImageTitleInput.value = '';
+                    announcementImageDescriptionInput.value = '';
+                    announcementImageLinkInput.value = '';
+                    announcementImageDateInput.value = '';
+                    showToast('تم إضافة إعلان الصورة بنجاح');
+                }).catch((error) => {
+                    showToast('حدث خطأ أثناء إضافة إعلان الصورة: ' + error.message, true);
+                });
+            } else {
+                showToast('يرجى إدخال رابط صورة الإعلان', true);
+            }
+        });
+
+        // Delete Announcement Image
+        function deleteAnnouncementImage(key) {
+            if (confirm('هل أنت متأكد من حذف هذا الإعلان المصور؟')) {
+                const announcementImageRef = ref(database, `announcementsImage/${key}`);
+                remove(announcementImageRef).then(() => {
+                    showToast('تم حذف إعلان الصورة بنجاح');
+                }).catch((error) => {
+                    showToast('حدث خطأ أثناء حذف إعلان الصورة: ' + error.message, true);
                 });
             }
         }
